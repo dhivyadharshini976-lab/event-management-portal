@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventify – Discover Events. Create Memories.</title>
+  <meta name="description" content="Eventify is an event management and registration portal. Explore upcoming college events and register in minutes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Apply saved theme before first paint (prevents a flash) */
+    try { var t = localStorage.getItem('eventify-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#home" class="logo" aria-label="Eventify home">🎟️ Event<span>ify</span></a>
+      <button class="hamburger" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-nav>Home</a></li>
+        <li><a href="#events" data-nav>Explore Events</a></li>
+        <li><a href="#register" data-nav>Register</a></li>
+        <li><a href="#about" data-nav>About</a></li>
+        <li><a href="#admin" data-nav>Admin Login</a></li>
+        <li><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">🌙</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ================= PUBLIC SITE ================= -->
+    <div id="siteView">
+      <section id="home" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <h1>Discover Events. Create Memories.</h1>
+            <p>Hackathons, cultural nights, workshops and summits from colleges around you. Pick an event, register in under a minute, and get your Registration ID instantly.</p>
+            <div class="hero-actions">
+              <a href="#events" class="btn btn-primary">Explore Events</a>
+              <a href="#register" class="btn btn-outline">Register Now</a>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=70" alt="Crowd enjoying a live event" width="1000" height="750">
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" aria-labelledby="featuredTitle">
+        <div class="section-head">
+          <h2 id="featuredTitle">Featured events</h2>
+          <p>Hand-picked events that are filling up fast.</p>
+        </div>
+        <div class="grid" id="featuredGrid"></div>
+      </section>
+
+      <section id="events" class="section container" aria-labelledby="eventsTitle">
+        <div class="section-head">
+          <h2 id="eventsTitle">Upcoming events</h2>
+          <p>Choose an event and press Register. We will pre-select it in the form for you.</p>
+        </div>
+        <div class="grid" id="eventsGrid"></div>
+      </section>
+
+      <section id="register" class="section alt">
+        <div class="container narrow">
+          <div class="section-head">
+            <h2>Register for an event</h2>
+            <p>Fields marked <span class="req">*</span> are required.</p>
+          </div>
+
+          <div class="notice" id="configBanner" hidden role="status">
+            The Google Apps Script URL has not been set in <code>js/script.js</code>, so registrations cannot be saved yet. See README.md, step 7.
+          </div>
+
+          <div class="card form-card" id="formWrap">
+            <form id="registerForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="fullName">Full name <span class="req">*</span></label>
+                  <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="60" placeholder="Your full name">
+                  <p class="error" id="fullName-error" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="email">Email address <span class="req">*</span></label>
+                  <input id="email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
+                  <p class="error" id="email-error" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="phone">Phone number <span class="req">*</span></label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="16" inputmode="tel" placeholder="+91 98765 43210">
+                  <p class="error" id="phone-error" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="event">Select event <span class="req">*</span></label>
+                  <select id="event" name="event"><option value="">Choose an event</option></select>
+                  <p class="error" id="event-error" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="college">College / Organization <span class="req">*</span></label>
+                  <input id="college" name="college" type="text" autocomplete="organization" maxlength="120" placeholder="Your college or company">
+                  <p class="error" id="college-error" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="department">Department <span class="req">*</span></label>
+                  <input id="department" name="department" type="text" maxlength="80" placeholder="e.g. Computer Science">
+                  <p class="error" id="department-error" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="year">Year of study <span class="req">*</span></label>
+                  <select id="year" name="year">
+                    <option value="">Choose year</option>
+                    <option>1st Year</option><option>2nd Year</option><option>3rd Year</option>
+                    <option>4th Year</option><option>Postgraduate</option><option>Other</option>
+                  </select>
+                  <p class="error" id="year-error" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="gender">Gender (optional)</label>
+                  <select id="gender" name="gender">
+                    <option value="">Prefer not to say</option>
+                    <option>Male</option><option>Female</option><option>Other</option>
+                  </select>
+                  <p class="error" id="gender-error" role="alert"></p>
+                </div>
+              </div>
+              <p class="alert" id="formAlert" role="alert" hidden></p>
+              <button class="btn btn-primary btn-block" id="submitBtn" type="submit">
+                <span class="btn-label">Register now</span><span class="spinner" aria-hidden="true"></span>
+              </button>
+            </form>
+          </div>
+
+          <div class="card success-card" id="successCard" hidden tabindex="-1" aria-live="polite">
+            <div class="tick" aria-hidden="true">✓</div>
+            <h3>You're registered!</h3>
+            <p class="muted">Keep your Registration ID safe. You may need it at the venue.</p>
+            <div class="reg-id-box">
+              <span class="label">Registration ID</span>
+              <strong id="sId">—</strong>
+              <button class="btn btn-outline btn-sm" id="copyBtn" type="button">Copy ID</button>
+            </div>
+            <dl class="summary">
+              <div><dt>Name</dt><dd id="sName">—</dd></div>
+              <div><dt>Event</dt><dd id="sEvent">—</dd></div>
+              <div><dt>Registered on</dt><dd id="sWhen">—</dd></div>
+            </dl>
+            <button class="btn btn-primary" id="newRegBtn" type="button">Register for another event</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section container" aria-labelledby="aboutTitle">
+        <div class="about-grid">
+          <div>
+            <h2 id="aboutTitle">About Eventify</h2>
+            <p>Eventify brings every campus event into one place. Students browse what is coming up and register once. Organizers get a clean, live list of participants without chasing spreadsheets.</p>
+            <p>Registrations are stored in a Google Sheet through a secure Google Apps Script backend. Only signed-in admins can see participant details.</p>
+          </div>
+          <ul class="about-points">
+            <li><strong>Instant IDs.</strong> Every registration gets a unique ID.</li>
+            <li><strong>No duplicates.</strong> One email can join each event once.</li>
+            <li><strong>Admin dashboard.</strong> Search, filter, sort and export to CSV.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= ADMIN ================= -->
+    <div id="adminView" hidden>
+      <section class="section container" id="admin" aria-labelledby="adminTitle">
+        <!-- Login -->
+        <div class="narrow-sm" id="adminLogin">
+          <div class="card form-card">
+            <h2 id="adminTitle">Admin login</h2>
+            <p class="muted">Only authorized organizers can view participant data.</p>
+            <form id="loginForm" novalidate>
+              <div class="field">
+                <label for="adminUser">Email or username</label>
+                <input id="adminUser" type="text" autocomplete="username" placeholder="admin@eventify.demo">
+                <p class="error" id="adminUser-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="adminPass">Password</label>
+                <div class="pass-wrap">
+                  <input id="adminPass" type="password" autocomplete="current-password" placeholder="Your password">
+                  <button type="button" class="pass-toggle" id="togglePass" aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
+                <p class="error" id="adminPass-error" role="alert"></p>
+              </div>
+              <p class="alert" id="loginAlert" role="alert" hidden></p>
+              <button class="btn btn-primary btn-block" id="loginBtn" type="submit">
+                <span class="btn-label">Log in</span><span class="spinner" aria-hidden="true"></span>
+              </button>
+            </form>
+            <p class="hint"><strong>Demo credentials (local testing):</strong> <code>admin@eventify.demo</code> / <code>Demo@1234</code>. These only work after you run <code>setupAdmin()</code> in your Apps Script project. They are checked on the server, never in this page's JavaScript. Change them before publishing.</p>
+          </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="adminDash" hidden>
+          <div class="dash-head">
+            <div>
+              <h2>Admin dashboard</h2>
+              <p class="muted">Live data from your Google Sheet.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" id="logoutBtn" type="button">Log out</button>
+          </div>
+
+          <div class="stats">
+            <div class="card stat"><span class="stat-num" id="statTotal">0</span><span class="muted">Total registrations</span></div>
+            <div class="card stat"><span class="stat-num" id="statEvents">0</span><span class="muted">Total events</span></div>
+            <div class="card stat"><span class="stat-num" id="statToday">0</span><span class="muted">Registered today</span></div>
+          </div>
+
+          <div class="card recent">
+            <h3>Recent registrations</h3>
+            <ul id="recentList" class="recent-list"></ul>
+          </div>
+
+          <p class="alert" id="dashAlert" role="alert" hidden></p>
+
+          <div class="toolbar">
+            <input id="searchInput" type="search" placeholder="Search name, email, ID, college…" aria-label="Search participants">
+            <select id="eventFilter" aria-label="Filter by event"><option value="all">All events</option></select>
+            <select id="sortSelect" aria-label="Sort registrations">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="name-asc">Name A–Z</option>
+              <option value="name-desc">Name Z–A</option>
+              <option value="event">Event</option>
+            </select>
+            <button class="btn btn-outline btn-sm" id="refreshBtn" type="button"><span class="btn-label">Refresh</span><span class="spinner" aria-hidden="true"></span></button>
+            <button class="btn btn-primary btn-sm" id="exportBtn" type="button">Export CSV</button>
+          </div>
+          <p class="muted" id="resultCount" aria-live="polite"></p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Registration ID</th><th>Name</th><th>Email</th><th>Phone</th>
+                  <th>Event</th><th>College</th><th>Department</th><th>Date &amp; time</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year-now"></span> Eventify. Built with HTML, CSS, JavaScript and Google Apps Script.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
